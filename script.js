@@ -1,4 +1,69 @@
 /* ============================================================
+   9. CONTACT FORM — AJAX SUBMIT
+   ============================================================ */
+const contactForm = document.getElementById('contactForm');
+const formSuccess = document.getElementById('formSuccess');
+const successBack = document.getElementById('successBack');
+const submitBtn = document.getElementById('submitBtn');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        // Show loading state
+        const btnText = submitBtn.querySelector('.btn-text');
+        const btnLoading = submitBtn.querySelector('.btn-loading');
+        
+        btnText.style.display = 'none';
+        btnLoading.style.display = 'flex';
+        submitBtn.classList.add('loading');
+
+        // Collect form data
+        const formData = new FormData(contactForm);
+
+        try {
+            const response = await fetch('https://formspree.io/f/maqaplaa', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                // SUCCESS
+                contactForm.style.display = 'none';
+                formSuccess.classList.add('show');
+                contactForm.reset();
+            } else {
+                // ERROR
+                throw new Error('Failed to send');
+            }
+
+        } catch (error) {
+            // Show error
+            alert('Something went wrong. Please try again!');
+            
+            // Reset button
+            btnText.style.display = 'flex';
+            btnLoading.style.display = 'none';
+            submitBtn.classList.remove('loading');
+        }
+    });
+}
+
+// BACK TO FORM
+if (successBack) {
+    successBack.addEventListener('click', () => {
+        formSuccess.classList.remove('show');
+        contactForm.style.display = 'flex';
+    });
+}
+
+
+
+
+/* ============================================================
    1. DYNAMIC TAB TITLE
    ============================================================ */
 let originalTitle = document.title;
@@ -356,38 +421,87 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* ============================================================
-   8. CAROUSEL — INTERN SPOTLIGHT
+   8. CAROUSEL — INTERN SPOTLIGHT WITH SIDE PREVIEWS
    ============================================================ */
 (function() {
     const slides = document.querySelectorAll('.center-slide');
     const dots = document.querySelectorAll('.dot');
     const prevBtn = document.getElementById('carouselPrev');
     const nextBtn = document.getElementById('carouselNext');
+    const ghostLeftImg = document.getElementById('ghostLeftImg');
+    const ghostRightImg = document.getElementById('ghostRightImg');
 
     if (!slides.length) return;
 
     let currentIndex = 0;
     let autoTimer = null;
 
+    /* ---- GET IMAGE SOURCE ---- */
+    function getSlideImage(index) {
+        const img = slides[index].querySelector('.carousel-real-img');
+        return img ? img.getAttribute('src') : '';
+    }
+
+    /* ---- UPDATE GHOST SIDE PREVIEWS ---- */
+    function updateGhostPreviews(index) {
+        if (!ghostLeftImg || !ghostRightImg) return;
+
+        const total = slides.length;
+        const prevIndex = (index - 1 + total) % total;
+        const nextIndex = (index + 1) % total;
+
+        const prevSrc = getSlideImage(prevIndex);
+        const nextSrc = getSlideImage(nextIndex);
+
+        const leftGhostBox = ghostLeftImg.closest('.ghost-img');
+        const rightGhostBox = ghostRightImg.closest('.ghost-img');
+
+        /* Remove animation class muna */
+        if (leftGhostBox) {
+            leftGhostBox.classList.remove('preview-changing');
+        }
+        if (rightGhostBox) {
+            rightGhostBox.classList.remove('preview-changing');
+        }
+
+        /* Force reflow para mag-restart ang animation */
+        void ghostLeftImg.offsetWidth;
+
+        /* Update sources */
+        if (prevSrc) {
+            ghostLeftImg.src = prevSrc;
+            ghostLeftImg.alt = `Intern Photo ${prevIndex + 1}`;
+        }
+        if (nextSrc) {
+            ghostRightImg.src = nextSrc;
+            ghostRightImg.alt = `Intern Photo ${nextIndex + 1}`;
+        }
+
+        /* Add animation class */
+        if (leftGhostBox) {
+            leftGhostBox.classList.add('preview-changing');
+        }
+        if (rightGhostBox) {
+            rightGhostBox.classList.add('preview-changing');
+        }
+    }
+
     /* ---- GO TO SLIDE ---- */
     function goToSlide(index) {
-        // Remove active sa lahat
-        slides.forEach(s => {
-            s.classList.remove('active');
-        });
-        dots.forEach(d => {
-            d.classList.remove('active');
-        });
+        slides.forEach(s => s.classList.remove('active'));
+        dots.forEach(d => d.classList.remove('active'));
 
-        // Normalize index
         if (index < 0) index = slides.length - 1;
         if (index >= slides.length) index = 0;
 
-        // Set active
         slides[index].classList.add('active');
-        if (dots[index]) dots[index].classList.add('active');
+
+        if (dots[index]) {
+            dots[index].classList.add('active');
+        }
 
         currentIndex = index;
+        updateGhostPreviews(currentIndex);
     }
 
     /* ---- AUTO PLAY — 3 seconds ---- */
