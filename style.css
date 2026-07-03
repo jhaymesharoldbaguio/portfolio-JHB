@@ -162,7 +162,7 @@ h1, h2, h3, h4 {
 .mobile-menu a:hover { color: var(--primary); }
 
 /* ============================================================
-   4. HERO SECTION
+   HERO SECTION — CHRISTOPH STYLE
    ============================================================ */
 .hero {
     min-height: 100vh;
@@ -173,9 +173,16 @@ h1, h2, h3, h4 {
     max-width: 1400px;
     margin: 0 auto;
     position: relative;
+    overflow: hidden;
 }
 
-.hero-inner { max-width: 900px; }
+/* LEFT CONTENT */
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 55%;
+}
+
 .hero-top { margin-bottom: 40px; }
 
 .status-tag {
@@ -195,11 +202,13 @@ h1, h2, h3, h4 {
 }
 
 .status-dot {
-    width: 8px; height: 8px;
+    width: 8px;
+    height: 8px;
     background: var(--primary);
     border-radius: 50%;
     position: relative;
 }
+
 .status-dot::after {
     content: '';
     position: absolute;
@@ -247,6 +256,84 @@ h1, h2, h3, h4 {
     flex-wrap: wrap;
 }
 
+/* ============================================================
+   HERO PHOTO — RIGHT SIDE
+   ============================================================ */
+.hero-photo-wrap {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 48%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hero-photo-inner {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+/* GRADIENT OVERLAY */
+.hero-photo-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(
+            to right,
+            var(--bg) 0%,
+            rgba(8, 8, 16, 0.75) 15%,
+            rgba(8, 8, 16, 0.25) 45%,
+            rgba(8, 8, 16, 0.05) 100%
+        ),
+        linear-gradient(
+            to top,
+            var(--bg) 0%,
+            transparent 25%
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(8, 8, 16, 0.3) 0%,
+            transparent 15%
+        );
+}
+
+/* CYAN GLOW */
+.hero-photo-wrap::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 0;
+    width: 2px;
+    height: 60%;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--primary),
+        transparent
+    );
+    opacity: 0.4;
+    filter: blur(4px);
+}
+
+/* ============================================================
+   SCROLL INDICATOR
+   ============================================================ */
 .scroll-indicator {
     position: absolute;
     bottom: 40px;
@@ -255,7 +342,9 @@ h1, h2, h3, h4 {
     flex-direction: column;
     align-items: center;
     gap: 15px;
+    z-index: 3;
 }
+
 .scroll-indicator span {
     font-size: 0.65rem;
     letter-spacing: 4px;
@@ -263,12 +352,271 @@ h1, h2, h3, h4 {
     text-transform: uppercase;
     writing-mode: vertical-rl;
 }
+
 .scroll-line {
     width: 1px;
     height: 80px;
-    background: linear-gradient(to bottom, var(--primary), transparent);
+    background: linear-gradient(
+        to bottom, 
+        var(--primary), 
+        transparent
+    );
     animation: scrollLine 2s ease-in-out infinite;
 }
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+@media (max-width: 479px) {
+    .hero {
+        padding: 120px 25px 80px;
+        min-height: 100vh;
+    }
+
+    .hero-inner {
+        max-width: 100%;
+        z-index: 2;
+        position: relative;
+    }
+
+    /* Mobile lang — background */
+    .hero-photo-wrap {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        opacity: 0.15;
+        z-index: 0;
+        overflow: hidden;
+    }
+
+    .hero-photo-inner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero-photo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    .hero-photo-overlay {
+        background: 
+            linear-gradient(
+                to bottom,
+                rgba(8,8,16,0.4) 0%,
+                rgba(8,8,16,0.8) 60%,
+                var(--bg) 100%
+            );
+    }
+
+    .hero-name h1 {
+        font-size: clamp(3.5rem, 18vw, 6rem);
+        letter-spacing: -2px;
+    }
+
+    .hero-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .scroll-indicator { display: none; }
+}
+
+/* ============================================================
+   HERO RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* LAPTOP L — 1440px — GOODS NA */
+@media (min-width: 1280px) {
+    .hero-inner {
+        max-width: 55%;
+    }
+
+    .hero-photo-wrap {
+        width: 48%;
+        opacity: 1;
+    }
+}
+
+/* LAPTOP — 1024px to 1279px */
+@media (max-width: 1279px) and (min-width: 1025px) {
+    .hero {
+        padding: 130px 50px 80px;
+    }
+
+    .hero-inner {
+        max-width: 58%;
+    }
+
+    .hero-photo-wrap {
+        width: 46%;
+        opacity: 0.9;
+    }
+
+    .hero-photo-img {
+        object-fit: cover;
+        object-position: center top;
+    }
+}
+
+/* LAPTOP SMALL — 769px to 1024px 
+   (Dito ang problema — white space) */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .hero {
+        padding: 130px 40px 80px;
+        min-height: 100vh;
+    }
+
+    .hero-inner {
+        max-width: 65%;
+        z-index: 2;
+    }
+
+    .hero-photo-wrap {
+        width: 50%;
+        height: 100%;
+        top: 0;
+        bottom: 0;
+        opacity: 0.75;
+        overflow: hidden;
+    }
+
+    .hero-photo-inner {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero-photo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    /* Stronger left fade para 
+       hindi matabunan ang text */
+    .hero-photo-overlay {
+        background: 
+            linear-gradient(
+                to right,
+                var(--bg) 0%,
+                rgba(8, 8, 16, 0.90) 20%,
+                rgba(8, 8, 16, 0.50) 50%,
+                rgba(8, 8, 16, 0.10) 100%
+            ),
+            linear-gradient(
+                to top,
+                var(--bg) 0%,
+                transparent 25%
+            ),
+            linear-gradient(
+                to bottom,
+                rgba(8, 8, 16, 0.4) 0%,
+                transparent 20%
+            );
+    }
+
+    .hero-name h1 {
+        font-size: clamp(4rem, 10vw, 8rem);
+        letter-spacing: -2px;
+    }
+}
+
+/* TABLET — 768px 
+   (Goods na ito — background lang ang image) */
+@media (max-width: 768px) and (min-width: 480px) {
+    .hero {
+        padding: 120px 30px 80px;
+        min-height: 100vh;
+    }
+
+    .hero-inner {
+        max-width: 70%;
+        z-index: 2;
+        position: relative;
+    }
+
+    /* SAME LAYOUT — naka-right pa rin */
+    .hero-photo-wrap {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 45%;
+        height: 100%;
+        opacity: 0.65;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    .hero-photo-inner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero-photo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    /* Stronger left fade para 
+       readable pa rin ang text */
+    .hero-photo-overlay {
+        background: 
+            linear-gradient(
+                to right,
+                var(--bg) 0%,
+                rgba(8, 8, 16, 0.95) 25%,
+                rgba(8, 8, 16, 0.60) 55%,
+                rgba(8, 8, 16, 0.15) 100%
+            ),
+            linear-gradient(
+                to top,
+                var(--bg) 0%,
+                transparent 25%
+            ),
+            linear-gradient(
+                to bottom,
+                rgba(8, 8, 16, 0.5) 0%,
+                transparent 20%
+            );
+    }
+
+    .hero-name h1 {
+        font-size: clamp(3.5rem, 12vw, 6rem);
+        letter-spacing: -2px;
+    }
+
+    .hero-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .scroll-indicator { display: none; }
+}
+
+
 
 /* ============================================================
    5. SECTION CONTAINER
