@@ -1,82 +1,23 @@
 /* ============================================================
-   9. CONTACT FORM — AJAX SUBMIT
+   CONFIG
    ============================================================ */
-const contactForm = document.getElementById('contactForm');
-const formSuccess = document.getElementById('formSuccess');
-const successBack = document.getElementById('successBack');
-const submitBtn = document.getElementById('submitBtn');
-
-if (contactForm) {
-    contactForm.addEventListener('submit', async function(e) {
-        e.preventDefault();
-
-        // Show loading state
-        const btnText = submitBtn.querySelector('.btn-text');
-        const btnLoading = submitBtn.querySelector('.btn-loading');
-        
-        btnText.style.display = 'none';
-        btnLoading.style.display = 'flex';
-        submitBtn.classList.add('loading');
-
-        // Collect form data
-        const formData = new FormData(contactForm);
-
-        try {
-            const response = await fetch('https://formspree.io/f/maqaplaa', {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            });
-
-            if (response.ok) {
-                // SUCCESS
-                contactForm.style.display = 'none';
-                formSuccess.classList.add('show');
-                contactForm.reset();
-            } else {
-                // ERROR
-                throw new Error('Failed to send');
-            }
-
-        } catch (error) {
-            // Show error
-            alert('Something went wrong. Please try again!');
-            
-            // Reset button
-            btnText.style.display = 'flex';
-            btnLoading.style.display = 'none';
-            submitBtn.classList.remove('loading');
-        }
-    });
-}
-
-// BACK TO FORM
-if (successBack) {
-    successBack.addEventListener('click', () => {
-        formSuccess.classList.remove('show');
-        contactForm.style.display = 'flex';
-    });
-}
-
-
-
+const FORMSPREE_URL = 'https://formspree.io/f/maqaplaa';
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============================================================
    1. DYNAMIC TAB TITLE
    ============================================================ */
-let originalTitle = document.title;
-window.addEventListener("blur", () => {
+const originalTitle = document.title;
+window.addEventListener('blur', () => {
     const messages = [
-        "Don't forget me! 👀", 
-        "Hire Jhaymes! 🚀", 
+        "Don't forget me! 👀",
+        "Hire Jhaymes! 🚀",
         "Wait, come back! ✨"
     ];
     document.title = messages[Math.floor(Math.random() * messages.length)];
 });
-window.addEventListener("focus", () => { 
-    document.title = originalTitle; 
+window.addEventListener('focus', () => {
+    document.title = originalTitle;
 });
 
 /* ============================================================
@@ -86,29 +27,30 @@ const hamburger = document.getElementById('hamburger');
 const mobileMenu = document.getElementById('mobileMenu');
 
 if (hamburger && mobileMenu) {
+    const setMenu = (open) => {
+        hamburger.classList.toggle('active', open);
+        mobileMenu.classList.toggle('active', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+    };
     hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        mobileMenu.classList.toggle('active');
+        setMenu(!mobileMenu.classList.contains('active'));
     });
-
-    document.querySelectorAll('.mobile-menu a').forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            mobileMenu.classList.remove('active');
-        });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenu(false));
     });
 }
 
 /* ============================================================
    3. PROJECT DATA
+   (the key must match the card's <h3 class="project-name"> in CAPS)
    ============================================================ */
 const projectData = {
-    "AGELESS CARE 2.0": {
+    "AGELESS CARE": {
         isCaseStudy: true,
         tagline: "Native Android Engineering for Senior Citizen Welfare",
         mockupImages: [
-            "ageless-mockup1.jpg", 
-            "ageless-mockup2.jpg", 
+            "ageless-mockup1.jpg",
+            "ageless-mockup2.jpg",
             "ageless-mockup3.jpg",
             "ageless-mockup4.jpg",
             "ageless-mockup5.jpg",
@@ -123,10 +65,10 @@ const projectData = {
         isCaseStudy: true,
         tagline: "AI-Powered Home Workout Recommendation System",
         mockupImages: [
-            "intellifit1.jpg", 
-            "intellifit2.jpg", 
-            "intellifit3.jpg", 
-            "intellifit4.jpg", 
+            "intellifit1.jpg",
+            "intellifit2.jpg",
+            "intellifit3.jpg",
+            "intellifit4.jpg",
             "intellifit5.jpg"
         ],
         problem: "Varsity players struggle to maintain condition without sport-specific guidance.",
@@ -170,88 +112,70 @@ const projectData = {
         mockupImages: [
             "https://images.unsplash.com/photo-1510511459019-5dee667ff58b?w=600"
         ],
-        problem: "Managing OJT hours at Tiger Global while finishing a Native Android Capstone can be overwhelming without a structured timeline.",
-        solution: "A web-based Command Center with real-time OJT departure countdown and Firebase-synced daily objectives.",
+        problem: "Balancing OJT hours and a Native Android Capstone can be overwhelming without a structured timeline.",
+        solution: "A web-based Command Center with a real-time OJT departure countdown and Firebase-synced daily objectives.",
         features: [
-            "10:30 AM Departure Timer", 
-            "Firebase Real-time Sync", 
-            "Multi-device Persistence", 
+            "OJT Departure Countdown",
+            "Firebase Real-time Sync",
+            "Multi-device Persistence",
             "Night Protocol Management"
         ],
         challenge: "Synchronizing data across mobile and desktop environments to maintain a consistent Battle Plan."
     }
 };
 
+/* Buttons shown at the bottom of a project's modal */
+const projectLinks = {
+    "LONGBU":         { url: "https://setty-69.itch.io/longboo",       label: "Play on Itch.io →",    external: true },
+    "AG BOXING GYM":  { url: "AG-Boxing-Gym/index.html",               label: "Open Gym App →" },
+    "COMMAND CENTER": { url: "JHB-Command-Center/index.html",          label: "Execute Dashboard →" }
+    // "SMART TO-DO": { url: "SmartToDo/index.html", label: "Try the App →" }  // enable once the app is built
+};
+
 /* ============================================================
-   4. MODAL LOGIC — PREMIUM SIDE BY SIDE
+   4. MODAL LOGIC
    ============================================================ */
-const modal = document.getElementById("projectModal");
-const closeBtn = document.querySelector(".close-button");
+const modal = document.getElementById('projectModal');
+const modalLeft = document.getElementById('modalLeft');
+const modalRight = document.getElementById('modalRight');
+const modalCloseBtn = document.getElementById('modalClose');
+let lastFocused = null;
 
-// Update HTML structure ng modal
-const modalElement = document.getElementById("projectModal");
-modalElement.innerHTML = `
-    <div class="modal-content">
-        <span class="close-button">&times;</span>
-        <div class="modal-left" id="modalLeft"></div>
-        <div class="modal-right" id="modalRight"></div>
-    </div>
-`;
+function listHTML(items) {
+    return items.map(f => `<li>${f}</li>`).join('');
+}
 
-document.addEventListener('click', function(e) {
-    const clickedBtn = e.target.closest('.btn-small');
-    if (!clickedBtn) return;
-
-    const projectCard = clickedBtn.closest('.project-card');
-    if (!projectCard) return;
-
-    const title = projectCard
-        .querySelector('.project-name')
-        .innerText.toUpperCase().trim();
-
-    const projectTag = projectCard
-        .querySelector('.project-tag')
-        .innerText;
-
-    if (!projectData[title]) return;
-
+function openProject(card) {
+    const title = card.querySelector('.project-name').textContent.toUpperCase().trim();
+    const projectTag = card.querySelector('.project-tag').textContent.trim();
     const data = projectData[title];
-    const modalLeft = document.getElementById("modalLeft");
-    const modalRight = document.getElementById("modalRight");
+    if (!data) return;
 
     /* ---- LEFT SIDE: IMAGES ---- */
     if (data.mockupImages && data.mockupImages.length > 0) {
-        let thumbsHTML = data.mockupImages.map((src, i) => `
-            <div class="modal-thumb ${i === 0 ? 'active' : ''}" 
-                 data-index="${i}">
-                <img src="${src}" alt="Mockup ${i + 1}">
+        const thumbsHTML = data.mockupImages.map((src, i) => `
+            <div class="modal-thumb ${i === 0 ? 'active' : ''}" data-index="${i}">
+                <img src="${src}" alt="Mockup ${i + 1}" loading="lazy">
             </div>
         `).join('');
 
         modalLeft.innerHTML = `
-            <img 
-                src="${data.mockupImages[0]}" 
-                class="modal-main-image" 
-                id="modalMainImg"
-                alt="${title}"
-            >
-            ${data.mockupImages.length > 1 ? `
-            <div class="modal-thumbnails">
-                ${thumbsHTML}
-            </div>` : ''}
+            <img src="${data.mockupImages[0]}" class="modal-main-image"
+                 id="modalMainImg" alt="${title} screenshot">
+            ${data.mockupImages.length > 1
+                ? `<div class="modal-thumbnails">${thumbsHTML}</div>`
+                : ''}
         `;
 
-        // Thumbnail click logic
         modalLeft.querySelectorAll('.modal-thumb').forEach(thumb => {
             thumb.addEventListener('click', () => {
-                const idx = parseInt(thumb.getAttribute('data-index'));
+                const idx = parseInt(thumb.getAttribute('data-index'), 10);
                 document.getElementById('modalMainImg').src = data.mockupImages[idx];
                 modalLeft.querySelectorAll('.modal-thumb')
                     .forEach(t => t.classList.remove('active'));
                 thumb.classList.add('active');
             });
         });
-
     } else {
         modalLeft.innerHTML = `
             <div class="modal-no-image">
@@ -262,28 +186,18 @@ document.addEventListener('click', function(e) {
 
     /* ---- RIGHT SIDE: DETAILS ---- */
     if (data.isCaseStudy) {
-        // Case study layout
-        let challengeHTML = data.challenge ? `
+        const challengeHTML = data.challenge ? `
             <div class="modal-case-item">
                 <h4>Engineering Challenge</h4>
                 <p>${data.challenge}</p>
             </div>
         ` : '';
 
-        let actionBtn = '';
-        if (title === "SMART TO-DO") {
-            actionBtn = `<a href="SmartToDo/index.html" class="modal-action-btn">Try the App →</a>`;
-        } else if (title === "LONGBU") {
-            actionBtn = `<a href="https://setty-69.itch.io/longboo" target="_blank" class="modal-action-btn">Play on Itch.io →</a>`;
-        } else if (title === "AG BOXING GYM") {
-            actionBtn = `<a href="AG-Boxing-Gym/index.html" class="modal-action-btn">Open Gym App →</a>`;
-        } else if (title === "COMMAND CENTER") {
-            actionBtn = `<a href="JHB-Command-Center/index.html" class="modal-action-btn">Execute Dashboard →</a>`;
-        }
-
-        let featuresHTML = data.features.map(f => 
-            `<li>${f}</li>`
-        ).join('');
+        const link = projectLinks[title];
+        const actionBtn = link
+            ? `<a href="${link.url}" class="modal-action-btn"
+                  ${link.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>${link.label}</a>`
+            : '';
 
         modalRight.innerHTML = `
             <div class="modal-header">
@@ -291,7 +205,6 @@ document.addEventListener('click', function(e) {
                 <h2 class="modal-title">${title}</h2>
                 <p class="modal-tagline">${data.tagline}</p>
             </div>
-
             <div class="modal-case-block">
                 <div class="modal-case-item">
                     <h4>The Problem</h4>
@@ -303,70 +216,64 @@ document.addEventListener('click', function(e) {
                 </div>
                 ${challengeHTML}
             </div>
-
             <div>
                 <p class="modal-features-title">Key Features</p>
-                <ul class="modal-features-list">
-                    ${featuresHTML}
-                </ul>
+                <ul class="modal-features-list">${listHTML(data.features)}</ul>
             </div>
-
             ${actionBtn}
         `;
-
     } else {
-        // Simple layout
-        let featuresHTML = data.features.map(f => 
-            `<li>${f}</li>`
-        ).join('');
-
         modalRight.innerHTML = `
             <div class="modal-header">
                 <span class="modal-tag">${projectTag}</span>
                 <h2 class="modal-title">${title}</h2>
             </div>
-
             <p class="modal-simple-desc">${data.desc}</p>
-
             <div>
                 <p class="modal-features-title">Key Features</p>
-                <ul class="modal-features-list">
-                    ${featuresHTML}
-                </ul>
+                <ul class="modal-features-list">${listHTML(data.features)}</ul>
             </div>
         `;
     }
 
-    // Re-attach close button
-    document.querySelector('.close-button').onclick = closeModal;
-
-    // Show modal
+    modalRight.scrollTop = 0;
+    lastFocused = document.activeElement;
     modal.classList.add('active');
-    document.body.style.overflow = "hidden";
-});
-
-/* ---- CLOSE MODAL ---- */
-function closeModal() {
-    modal.classList.remove('active');
-    document.body.style.overflow = "";
+    document.body.style.overflow = 'hidden';
+    if (modalCloseBtn) modalCloseBtn.focus();
 }
 
-window.onclick = (e) => { 
-    if (e.target === modal) closeModal(); 
-};
+function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+}
 
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
-});
+if (modal) {
+    // Click anywhere on a project card to open it
+    document.addEventListener('click', (e) => {
+        const card = e.target.closest('.project-card');
+        if (card) openProject(card);
+    });
+
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    });
+}
 
 /* ============================================================
-   5. FILTER SYSTEM
+   5. FILTER SYSTEM (projects.html)
    ============================================================ */
 document.querySelectorAll('.filter-btn').forEach(button => {
     button.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
         button.classList.add('active');
 
         const filterValue = button.getAttribute('data-filter');
@@ -375,16 +282,18 @@ document.querySelectorAll('.filter-btn').forEach(button => {
             const category = card.getAttribute('data-category');
             const show = filterValue === 'all' || category === filterValue;
 
+            clearTimeout(card._filterTimer);
+
             if (show) {
                 card.style.display = 'block';
-                setTimeout(() => {
+                card._filterTimer = setTimeout(() => {
                     card.style.opacity = '1';
                     card.style.transform = 'translateX(0)';
                 }, 50);
             } else {
                 card.style.opacity = '0';
                 card.style.transform = 'translateX(-10px)';
-                setTimeout(() => {
+                card._filterTimer = setTimeout(() => {
                     card.style.display = 'none';
                 }, 300);
             }
@@ -396,12 +305,13 @@ document.querySelectorAll('.filter-btn').forEach(button => {
    6. SMOOTH SCROLL
    ============================================================ */
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
+    anchor.addEventListener('click', function (e) {
         const targetId = this.getAttribute('href');
-        const targetSection = document.querySelector(targetId);
-        if (targetSection) {
-            targetSection.scrollIntoView({ behavior: 'smooth' });
+        if (!targetId || targetId.length < 2) return;
+        const target = document.querySelector(targetId);
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         }
     });
 });
@@ -409,40 +319,39 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 /* ============================================================
    7. AOS INIT
    ============================================================ */
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener('DOMContentLoaded', () => {
     if (typeof AOS !== 'undefined') {
-        AOS.init({ 
-            duration: 1000, 
+        AOS.init({
+            duration: 1000,
             once: true,
-            offset: 100
+            offset: 100,
+            disable: prefersReducedMotion
         });
     }
 });
 
-
 /* ============================================================
-   8. CAROUSEL — INTERN SPOTLIGHT WITH SIDE PREVIEWS
+   8. CAROUSEL — INTERN SPOTLIGHT
    ============================================================ */
-(function() {
+(function () {
     const slides = document.querySelectorAll('.center-slide');
+    if (!slides.length) return;
+
     const dots = document.querySelectorAll('.dot');
     const prevBtn = document.getElementById('carouselPrev');
     const nextBtn = document.getElementById('carouselNext');
     const ghostLeftImg = document.getElementById('ghostLeftImg');
     const ghostRightImg = document.getElementById('ghostRightImg');
-
-    if (!slides.length) return;
+    const carousel = document.querySelector('.spotlight-carousel');
 
     let currentIndex = 0;
     let autoTimer = null;
 
-    /* ---- GET IMAGE SOURCE ---- */
     function getSlideImage(index) {
         const img = slides[index].querySelector('.carousel-real-img');
         return img ? img.getAttribute('src') : '';
     }
 
-    /* ---- UPDATE GHOST SIDE PREVIEWS ---- */
     function updateGhostPreviews(index) {
         if (!ghostLeftImg || !ghostRightImg) return;
 
@@ -450,96 +359,135 @@ document.addEventListener("DOMContentLoaded", () => {
         const prevIndex = (index - 1 + total) % total;
         const nextIndex = (index + 1) % total;
 
-        const prevSrc = getSlideImage(prevIndex);
-        const nextSrc = getSlideImage(nextIndex);
+        const leftBox = ghostLeftImg.closest('.ghost-img');
+        const rightBox = ghostRightImg.closest('.ghost-img');
 
-        const leftGhostBox = ghostLeftImg.closest('.ghost-img');
-        const rightGhostBox = ghostRightImg.closest('.ghost-img');
+        if (leftBox) leftBox.classList.remove('preview-changing');
+        if (rightBox) rightBox.classList.remove('preview-changing');
+        void ghostLeftImg.offsetWidth; // restart animation
 
-        /* Remove animation class muna */
-        if (leftGhostBox) {
-            leftGhostBox.classList.remove('preview-changing');
-        }
-        if (rightGhostBox) {
-            rightGhostBox.classList.remove('preview-changing');
-        }
+        ghostLeftImg.src = getSlideImage(prevIndex);
+        ghostLeftImg.alt = `Intern Photo ${prevIndex + 1}`;
+        ghostRightImg.src = getSlideImage(nextIndex);
+        ghostRightImg.alt = `Intern Photo ${nextIndex + 1}`;
 
-        /* Force reflow para mag-restart ang animation */
-        void ghostLeftImg.offsetWidth;
-
-        /* Update sources */
-        if (prevSrc) {
-            ghostLeftImg.src = prevSrc;
-            ghostLeftImg.alt = `Intern Photo ${prevIndex + 1}`;
-        }
-        if (nextSrc) {
-            ghostRightImg.src = nextSrc;
-            ghostRightImg.alt = `Intern Photo ${nextIndex + 1}`;
-        }
-
-        /* Add animation class */
-        if (leftGhostBox) {
-            leftGhostBox.classList.add('preview-changing');
-        }
-        if (rightGhostBox) {
-            rightGhostBox.classList.add('preview-changing');
-        }
+        if (leftBox) leftBox.classList.add('preview-changing');
+        if (rightBox) rightBox.classList.add('preview-changing');
     }
 
-    /* ---- GO TO SLIDE ---- */
     function goToSlide(index) {
-        slides.forEach(s => s.classList.remove('active'));
-        dots.forEach(d => d.classList.remove('active'));
-
         if (index < 0) index = slides.length - 1;
         if (index >= slides.length) index = 0;
 
-        slides[index].classList.add('active');
+        slides.forEach(s => s.classList.remove('active'));
+        dots.forEach(d => d.classList.remove('active'));
 
-        if (dots[index]) {
-            dots[index].classList.add('active');
-        }
+        slides[index].classList.add('active');
+        if (dots[index]) dots[index].classList.add('active');
 
         currentIndex = index;
         updateGhostPreviews(currentIndex);
     }
 
-    /* ---- AUTO PLAY — 3 seconds ---- */
-    function startAuto() {
-        autoTimer = setInterval(() => {
-            goToSlide(currentIndex + 1);
-        }, 3000);
-    }
-
-    function resetAuto() {
+    function stopAuto() {
         clearInterval(autoTimer);
-        startAuto();
+        autoTimer = null;
     }
 
-    /* ---- CONTROLS ---- */
-    if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-            goToSlide(currentIndex - 1);
-            resetAuto();
+    function startAuto() {
+        if (prefersReducedMotion) return;
+        stopAuto();
+        autoTimer = setInterval(() => goToSlide(currentIndex + 1), 5000);
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(currentIndex - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(currentIndex + 1); startAuto(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { goToSlide(i); startAuto(); }));
+
+    if (carousel) {
+        // Pause while hovering
+        carousel.addEventListener('mouseenter', stopAuto);
+        carousel.addEventListener('mouseleave', startAuto);
+
+        // Swipe on touch screens
+        let touchX = null;
+        carousel.addEventListener('touchstart', (e) => {
+            touchX = e.touches[0].clientX;
+            stopAuto();
+        }, { passive: true });
+        carousel.addEventListener('touchend', (e) => {
+            if (touchX !== null) {
+                const dx = e.changedTouches[0].clientX - touchX;
+                if (Math.abs(dx) > 40) goToSlide(currentIndex + (dx < 0 ? 1 : -1));
+            }
+            touchX = null;
+            startAuto();
         });
     }
 
-    if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-            goToSlide(currentIndex + 1);
-            resetAuto();
-        });
-    }
-
-    dots.forEach((dot, i) => {
-        dot.addEventListener('click', () => {
-            goToSlide(i);
-            resetAuto();
-        });
+    // Don't run the timer in a hidden tab
+    document.addEventListener('visibilitychange', () => {
+        document.hidden ? stopAuto() : startAuto();
     });
 
-    /* ---- INIT ---- */
     goToSlide(0);
     startAuto();
+})();
 
+/* ============================================================
+   9. CONTACT FORM — AJAX SUBMIT (Formspree)
+   ============================================================ */
+(function () {
+    const contactForm = document.getElementById('contactForm');
+    if (!contactForm) return;
+
+    const formSuccess = document.getElementById('formSuccess');
+    const successBack = document.getElementById('successBack');
+    const submitBtn = document.getElementById('submitBtn');
+    const formError = document.getElementById('formError');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const btnLoading = submitBtn.querySelector('.btn-loading');
+
+    function setLoading(isLoading) {
+        btnText.style.display = isLoading ? 'none' : '';
+        btnLoading.style.display = isLoading ? 'flex' : 'none';
+        submitBtn.classList.toggle('loading', isLoading);
+        submitBtn.disabled = isLoading;
+    }
+
+    function showError(message) {
+        formError.textContent = message;
+        formError.classList.add('show');
+    }
+
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        formError.classList.remove('show');
+        setLoading(true);
+
+        try {
+            const response = await fetch(FORMSPREE_URL, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (!response.ok) throw new Error('Failed to send');
+
+            contactForm.reset();
+            contactForm.style.display = 'none';
+            formSuccess.classList.add('show');
+        } catch (err) {
+            showError('Something went wrong. Please try again in a moment.');
+        } finally {
+            setLoading(false); // always restore the button
+        }
+    });
+
+    if (successBack) {
+        successBack.addEventListener('click', () => {
+            formSuccess.classList.remove('show');
+            contactForm.style.display = 'flex';
+        });
+    }
 })();

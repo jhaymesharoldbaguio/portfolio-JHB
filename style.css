@@ -2033,6 +2033,133 @@ h1, h2, h3, h4 {
     .page-header { padding: 120px 25px 50px; }
 }
 
+
+
+
+/* ============================================================
+   16. FIXES & POLISH  (added at the end — overrides earlier rules)
+   ============================================================ */
+
+/* Predictable navbar height */
+.logo { line-height: 1; }
+
+/* Hamburger is now a <button> — reset browser styles */
+.hamburger {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+}
+
+/* Mobile menu anchors to the navbar itself, no hard-coded offset */
+.mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+}
+
+/* Real viewport height on mobile browsers (address bar issue) */
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+/* Close button is now a <button> */
+.close-button {
+    padding: 0;
+    line-height: 1;
+    font-family: inherit;
+}
+
+/* Contact form: spam trap + inline error + loading state */
+.contact-form .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+.form-error {
+    display: none;
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    padding: 12px 16px;
+    border: 1px solid rgba(255,107,107,0.3);
+    background: rgba(255,107,107,0.05);
+    border-radius: 4px;
+}
+.form-error.show { display: block; }
+.btn-loading {
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Keyboard focus visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* No sticky hover shift on touch screens */
+@media (hover: none) {
+    .project-card:hover {
+        padding-left: 0;
+        background: transparent;
+    }
+    .project-card:hover .project-img { transform: none; }
+}
+
+/* Modal on phones: image on top, details scroll underneath */
+@media (max-width: 768px) {
+    .modal { padding: 12px; }
+    .modal-content {
+        display: flex;
+        flex-direction: column;
+        max-height: 90vh;
+    }
+    .modal-left {
+        flex: 0 0 auto;
+        height: 220px;
+        min-height: 0;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+    .modal-right {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overflow-y: auto;
+    }
+}
+
+/* Smaller status pill on very small phones */
+@media (max-width: 479px) {
+    .status-tag {
+        font-size: 0.68rem;
+        letter-spacing: 1px;
+        padding: 8px 14px;
+    }
+}
+
+/* Respect "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 /* ============================================================
    15. ANIMATIONS
    ============================================================ */
@@ -2050,4 +2177,129 @@ h1, h2, h3, h4 {
     0% { opacity: 1; transform: scaleY(1); transform-origin: top; }
     50% { opacity: 0.5; }
     100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ============================================================
+   17. EXPERIENCE CARD, SUPPORT SKILLS, EXTRA ICONS
+   ============================================================ */
+
+/* Full-width item inside the About info grid */
+.info-item.full { grid-column: 1 / -1; }
+
+/* Extra skill icon colors */
+.fa-java { color: #f89820 !important; }
+.fa-fire { color: #ffca28 !important; }
+
+/* ---------- EXPERIENCE CARD ---------- */
+.exp-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-accent);
+    border-radius: 8px;
+    padding: 40px;
+    margin-bottom: 70px;
+}
+.exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+.exp-role {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--text-main);
+    line-height: 1;
+    margin-bottom: 10px;
+}
+.exp-company {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+.exp-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.exp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border-accent);
+    color: var(--primary);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.exp-list {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+}
+.exp-list li {
+    position: relative;
+    padding-left: 26px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+.exp-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 10px;
+    height: 2px;
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary);
+}
+.exp-list li strong {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+/* ---------- IT & OFFICE SUPPORT SKILLS ---------- */
+.support-skills {
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+    padding-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 45px 40px;
+}
+.support-group { text-align: center; }
+.support-group .skill-group-label { margin-bottom: 20px; }
+.chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+.chip {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+.chip:hover {
+    color: var(--primary);
+    border-color: var(--border-accent);
+}
+
+@media (max-width: 768px) {
+    .exp-card { padding: 28px 22px; margin-bottom: 50px; }
+    .support-skills { margin-top: 40px; padding-top: 40px; }
 }

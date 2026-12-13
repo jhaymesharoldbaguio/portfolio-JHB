@@ -3,118 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Baguio Jhaymes Harold | Portfolio</title>
-    
+    <title>Jhaymes Harold Baguio | Portfolio</title>
+
     <!-- SEO META TAGS -->
-    <meta name="description" content="Jhaymes Harold Baguio - BSIT Student & IT Intern crafting high-performance web systems on Android.">
-    <meta property="og:title" content="Jhaymes Harold | Portfolio">
-    <meta property="og:description" content="BSIT Student & IT Intern building high-performance systems on Android.">
-    <meta property="og:image" content="profile.png">
-    
+    <meta name="description" content="Jhaymes Harold Baguio — BSIT student with 500 hours of IT internship experience (troubleshooting, Microsoft 365, networking). Open for OJT and entry-level IT and office roles.">
+    <meta name="theme-color" content="#080810">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jhaymes Harold Baguio | Portfolio">
+    <meta property="og:description" content="BSIT student with 500 hours of IT internship experience. Open for OJT and entry-level IT roles.">
+    <meta property="og:url" content="https://jhaymesharoldbaguio.github.io/portfolio-JHB/">
+    <meta property="og:image" content="https://jhaymesharoldbaguio.github.io/portfolio-JHB/profile.png">
+    <meta name="twitter:card" content="summary">
+
     <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
+
     <!-- ICONS & ANIMATION -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="profile.png">
+
+    <!-- LIGHTWEIGHT INLINE FAVICON -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080810'/%3E%3Ctext x='32' y='45' font-family='Arial Black,sans-serif' font-size='34' font-weight='900' text-anchor='middle' fill='%234DFFFF'%3EJ%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-
     <div class="noise"></div>
 
     <!-- NAVIGATION -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">JH<span>B</span></div>
+            <a href="#home" class="logo">JH<span>B</span></a>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Work</a></li>
+                <li><a href="#spotlight">Experience</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <div class="hamburger" id="hamburger">
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
         <div class="mobile-menu" id="mobileMenu">
             <a href="#about">About</a>
             <a href="#projects">Work</a>
+            <a href="#spotlight">Experience</a>
             <a href="#contact">Contact</a>
         </div>
     </nav>
 
     <!-- HERO -->
-    <section class="hero">
-
-    <!-- HERO PHOTO — RIGHT SIDE -->
-    <div class="hero-photo-wrap">
-        <div class="hero-photo-inner">
-            <img 
-                src="hero-photo.jpg" 
-                alt="Jhaymes Harold Baguio"
-                class="hero-photo-img">
-            <div class="hero-photo-overlay"></div>
-        </div>
-    </div>
-
-    <!-- HERO CONTENT — LEFT SIDE -->
-    <div class="hero-inner">
-        <div class="hero-top" 
-             data-aos="fade-up" 
-             data-aos-duration="1000">
-            <span class="status-tag">
-                <span class="status-dot"></span>
-                IT Intern @ TGI Tiger Global Inc.
-            </span>
-        </div>
-
-        <div class="hero-name" 
-             data-aos="fade-up" 
-             data-aos-duration="1200" 
-             data-aos-delay="100">
-            <h1>JHAYMES<br>HAROLD<br>BAGUIO</h1>
-        </div>
-
-        <div class="hero-divider" 
-             data-aos="fade-up" 
-             data-aos-duration="1000" 
-             data-aos-delay="200">
-        </div>
-
-        <div class="hero-bottom" 
-             data-aos="fade-up" 
-             data-aos-duration="1000" 
-             data-aos-delay="300">
-            <p class="hero-sub">
-                BSIT Student. IT Intern.<br>
-                Building on Android.
-            </p>
-            <div class="hero-btns">
-                <a href="CV_Baguio_Jhaymes.pdf" 
-                   download 
-                   class="btn">
-                    <i class="fas fa-file-download"></i> 
-                    Download CV
-                </a>
-                <a href="#projects" class="btn-secondary">
-                    View Work
-                </a>
+    <section class="hero" id="home">
+        <!-- HERO PHOTO — RIGHT SIDE -->
+        <div class="hero-photo-wrap">
+            <div class="hero-photo-inner">
+                <img src="hero-photo.jpg"
+                     alt="Jhaymes Harold Baguio"
+                     class="hero-photo-img"
+                     fetchpriority="high"
+                     decoding="async">
+                <div class="hero-photo-overlay"></div>
             </div>
         </div>
-    </div>
 
-    <!-- SCROLL INDICATOR -->
-    <div class="scroll-indicator">
-        <span>SCROLL</span>
-        <div class="scroll-line"></div>
-    </div>
+        <!-- HERO CONTENT — LEFT SIDE -->
+        <div class="hero-inner">
+            <div class="hero-top" data-aos="fade-up" data-aos-duration="1000">
+                <span class="status-tag">
+                    <span class="status-dot"></span>
+                    Open for OJT — IT &amp; Office Roles
+                </span>
+            </div>
+            <div class="hero-name" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="100">
+                <h1>JHAYMES<br>HAROLD<br>BAGUIO</h1>
+            </div>
+            <div class="hero-divider" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"></div>
+            <div class="hero-bottom" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                <p class="hero-sub">
+                    BSIT Student. Former IT Intern.<br>
+                    IT Support &amp; Web Development.<br>
+                    Building on Android.
+                </p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn">
+                        <i class="fas fa-arrow-down"></i> View Work
+                    </a>
+                    <a href="#contact" class="btn-secondary">
+                        Get in Touch
+                    </a>
+                </div>
+            </div>
+        </div>
 
-</section>
+        <!-- SCROLL INDICATOR -->
+        <div class="scroll-indicator">
+            <span>SCROLL</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
 
     <!-- ABOUT -->
     <section id="about" class="about-section">
@@ -123,32 +112,38 @@
                 <span class="section-label">About</span>
                 <h2 class="section-title">THE<br>STRATEGIST</h2>
             </div>
+
             <div class="about-grid">
                 <div class="about-image-wrap" data-aos="fade-right" data-aos-delay="100">
+                    <!-- When your new photo is ready, delete the placeholder div below
+                         and use this instead:
+                         <img src="YOUR-PHOTO.jpg" alt="Jhaymes Harold Baguio" class="about-photo" loading="lazy">
+                    -->
                     <div class="image-placeholder">
                         <span>PHOTO<br>COMING<br>SOON</span>
                     </div>
                 </div>
+
                 <div class="about-content" data-aos="fade-left" data-aos-delay="200">
                     <p class="about-text">
-                        I am <strong>Jhaymes Harold Baguio</strong>, a graduating 
-                        <strong>BSIT Student</strong> at SPCBA. My development journey 
-                        is defined by extreme technical resourcefulness — engineering 
-                        robust full-stack systems and AI-integrated applications entirely 
-                        within a mobile environment using <strong>Termux</strong> and 
-                        <strong>Acode IDE</strong>.
+                        I am <strong>Jhaymes Harold Baguio</strong>, a
+                        <strong>BSIT Student</strong> at SPCBA and a
+                        <strong>TESDA NC II certified</strong> Computer Systems Servicing
+                        graduate. My development journey is defined by extreme technical
+                        resourcefulness — engineering full-stack systems and AI-integrated
+                        applications entirely within a mobile environment using
+                        <strong>Termux</strong> and <strong>Acode IDE</strong>.
                     </p>
                     <p class="about-text">
-                        I am committed to proving that high-level software engineering 
-                        isn't limited by hardware, but driven by logic, discipline, and grit.
+                        I recently completed <strong>500 hours</strong> as an IT Intern at
+                        <strong>TGI Tiger Global Inc.</strong>, working on Windows deployment,
+                        Microsoft 365 support, and network troubleshooting. I'm now looking
+                        for my next <strong>OJT or entry-level opportunity</strong> in IT
+                        or office work.
                     </p>
                     <div class="about-tags">
-                        <span class="value-tag">
-                            <i class="fas fa-microchip"></i> Resourceful
-                        </span>
-                        <span class="value-tag">
-                            <i class="fas fa-terminal"></i> Logic-Driven
-                        </span>
+                        <span class="value-tag"><i class="fas fa-microchip"></i> Resourceful</span>
+                        <span class="value-tag"><i class="fas fa-terminal"></i> Logic-Driven</span>
                     </div>
                     <div class="about-info">
                         <div class="info-item">
@@ -157,13 +152,21 @@
                         </div>
                         <div class="info-item">
                             <span class="info-label">Location</span>
-                            <span class="info-value">San Pedro, Laguna</span>
+                            <span class="info-value">Laguna, Philippines</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Status</span>
-                            <span class="info-value">IT Intern @ TGI</span>
+                            <span class="info-value">Open for OJT — IT &amp; Office</span>
                         </div>
                         <div class="info-item">
+                            <span class="info-label">Experience</span>
+                            <span class="info-value">IT Intern @ TGI — 2026 (500 hrs)</span>
+                        </div>
+                        <div class="info-item full">
+                            <span class="info-label">Certification</span>
+                            <span class="info-value">TESDA NC II — Computer Systems Servicing</span>
+                        </div>
+                        <div class="info-item full">
                             <span class="info-label">Outside Code</span>
                             <span class="info-value">Amateur Boxer — 3-1, 1 Belt</span>
                         </div>
@@ -171,44 +174,77 @@
                 </div>
             </div>
 
-            <!-- SKILLS ROW -->
+            <!-- SKILLS ROW (DEVELOPMENT) -->
             <div class="skills-row" data-aos="fade-up" data-aos-delay="100">
                 <div class="skill-group">
                     <span class="skill-group-label">Frontend</span>
                     <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="fab fa-html5"></i><span>HTML5</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-css3-alt"></i><span>CSS3</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-js"></i><span>JavaScript</span>
-                        </div>
+                        <div class="skill-item"><i class="fab fa-html5"></i><span>HTML5</span></div>
+                        <div class="skill-item"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+                        <div class="skill-item"><i class="fab fa-js"></i><span>JavaScript</span></div>
                     </div>
                 </div>
                 <div class="skill-divider"></div>
                 <div class="skill-group">
                     <span class="skill-group-label">Backend</span>
                     <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="fab fa-python"></i><span>Python</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-database"></i><span>Firebase</span>
-                        </div>
+                        <div class="skill-item"><i class="fab fa-python"></i><span>Python</span></div>
+                        <div class="skill-item"><i class="fab fa-java"></i><span>Java</span></div>
+                        <div class="skill-item"><i class="fas fa-database"></i><span>MySQL</span></div>
+                        <div class="skill-item"><i class="fas fa-fire"></i><span>Firebase</span></div>
                     </div>
                 </div>
                 <div class="skill-divider"></div>
                 <div class="skill-group">
                     <span class="skill-group-label">Workflow</span>
                     <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="fas fa-terminal"></i><span>Termux</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-git-alt"></i><span>Git</span>
-                        </div>
+                        <div class="skill-item"><i class="fas fa-terminal"></i><span>Termux</span></div>
+                        <div class="skill-item"><i class="fab fa-git-alt"></i><span>Git</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IT & OFFICE SUPPORT SKILLS -->
+            <div class="support-skills" data-aos="fade-up">
+                <div class="support-group">
+                    <span class="skill-group-label">IT Support</span>
+                    <div class="chip-list">
+                        <span class="chip">Windows 10/11</span>
+                        <span class="chip">Hardware Troubleshooting</span>
+                        <span class="chip">Software Troubleshooting</span>
+                        <span class="chip">Computer Setup</span>
+                        <span class="chip">Printers &amp; Peripherals</span>
+                        <span class="chip">AnyDesk</span>
+                    </div>
+                </div>
+                <div class="support-group">
+                    <span class="skill-group-label">Microsoft</span>
+                    <div class="chip-list">
+                        <span class="chip">Microsoft 365 Admin</span>
+                        <span class="chip">Exchange Online</span>
+                        <span class="chip">Outlook</span>
+                        <span class="chip">Excel</span>
+                        <span class="chip">SharePoint</span>
+                        <span class="chip">OneDrive</span>
+                    </div>
+                </div>
+                <div class="support-group">
+                    <span class="skill-group-label">Networking</span>
+                    <div class="chip-list">
+                        <span class="chip">RJ45 Installation</span>
+                        <span class="chip">Cable Testing</span>
+                        <span class="chip">Network Troubleshooting</span>
+                        <span class="chip">Router / Modem Setup</span>
+                    </div>
+                </div>
+                <div class="support-group">
+                    <span class="skill-group-label">Tools</span>
+                    <div class="chip-list">
+                        <span class="chip">Git</span>
+                        <span class="chip">GitHub</span>
+                        <span class="chip">Ventoy</span>
+                        <span class="chip">WinGet</span>
+                        <span class="chip">Command Prompt</span>
                     </div>
                 </div>
             </div>
@@ -224,7 +260,6 @@
             </div>
 
             <div class="projects-list">
-
                 <div class="project-card" data-category="mobile" data-aos="fade-up">
                     <div class="project-card-inner">
                         <div class="project-left">
@@ -238,7 +273,7 @@
                         </div>
                         <div class="project-right">
                             <div class="project-image-wrap">
-                                <img src="agelesscarelogo.png" alt="Ageless Care" class="project-img">
+                                <img src="agelesscarelogo.png" alt="Ageless Care" class="project-img" loading="lazy" decoding="async">
                             </div>
                             <button class="btn-small">Details</button>
                         </div>
@@ -257,7 +292,7 @@
                         </div>
                         <div class="project-right">
                             <div class="project-image-wrap">
-                                <img src="intellifit-main.jpg" alt="IntelliFit" class="project-img">
+                                <img src="intellifit-main.jpg" alt="IntelliFit" class="project-img" loading="lazy" decoding="async">
                             </div>
                             <button class="btn-small">Details</button>
                         </div>
@@ -276,19 +311,18 @@
                         </div>
                         <div class="project-right">
                             <div class="project-image-wrap">
-                                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600" 
-                                     alt="AG Boxing Gym" class="project-img">
+                                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600"
+                                     alt="AG Boxing Gym" class="project-img" loading="lazy" decoding="async">
                             </div>
                             <button class="btn-small">Details</button>
                         </div>
                     </div>
                 </div>
-
             </div>
 
             <div class="view-all-wrap" data-aos="fade-up">
                 <a href="projects.html" class="view-all-btn">
-                    View All Work 
+                    View All Work
                     <span class="view-all-arrow">→</span>
                 </a>
                 <span class="view-all-count">8 Projects Total</span>
@@ -296,128 +330,118 @@
         </div>
     </section>
 
-    <!-- ===================== INTERN SPOTLIGHT ===================== -->
-<section id="spotlight" class="spotlight-section">
-    <div class="section-container">
+    <!-- EXPERIENCE / INTERN SPOTLIGHT -->
+    <section id="spotlight" class="spotlight-section">
+        <div class="section-container">
+            <div class="spotlight-header" data-aos="fade-up">
+                <span class="section-label">Experience</span>
+                <h2 class="section-title">INTERN<br>SPOTLIGHT</h2>
+            </div>
 
-        <div class="spotlight-header" data-aos="fade-up">
-            <span class="section-label">Experience</span>
-            <h2 class="section-title">INTERN<br>SPOTLIGHT</h2>
-        </div>
+            <div class="spotlight-intro" data-aos="fade-up">
+                <p class="spotlight-desc">
+                    I completed <strong>500 hours</strong> as an IT Intern at
+                    <strong>TGI Tiger Global Inc.</strong> —
+                    real-world experience, real-world growth.
+                </p>
+            </div>
 
-        <div class="spotlight-intro" data-aos="fade-up">
-            <p class="spotlight-desc">
-                Documenting my journey as an IT Intern at 
-                <strong>TGI Tiger Global Inc.</strong> — 
-                real-world experience, real-world growth.
-            </p>
-        </div>
+            <!-- EXPERIENCE CARD -->
+            <div class="exp-card" data-aos="fade-up">
+                <div class="exp-top">
+                    <div>
+                        <h3 class="exp-role">IT INTERN</h3>
+                        <span class="exp-company">Tiger Global Inc. (TGI)</span>
+                    </div>
+                    <div class="exp-meta">
+                        <span class="exp-badge"><i class="fas fa-calendar"></i> May – Aug 2026</span>
+                        <span class="exp-badge"><i class="fas fa-clock"></i> 500 Hours</span>
+                    </div>
+                </div>
+                <ul class="exp-list">
+                    <li>Configured and deployed <strong>15+ Windows workstations</strong> — OS installation, driver updates, diagnostics, and peripheral setup.</li>
+                    <li>Assisted with <strong>Microsoft 365 and Exchange Online</strong> — user accounts, group updates, contact synchronization, and account migrations.</li>
+                    <li>Troubleshot computer, network, Outlook, Excel, printer, and other end-user technical issues.</li>
+                    <li>Installed and tested <strong>Ethernet cables</strong> and assisted with office network connectivity, routers, and modems.</li>
+                    <li>Supported software installation and Windows deployment using <strong>AnyDesk, Ventoy, and WinGet</strong>.</li>
+                    <li>Maintained accurate IT asset, inventory, email, and software license records, and documented troubleshooting procedures.</li>
+                </ul>
+            </div>
 
-        <!-- CAROUSEL -->
-        <div class="spotlight-carousel" data-aos="fade-up">
+            <!-- CAROUSEL -->
+            <div class="spotlight-carousel" data-aos="fade-up">
+                <!-- LEFT GHOST / PREVIOUS IMAGE -->
+                <div class="carousel-ghost ghost-left">
+                    <div class="ghost-img">
+                        <img id="ghostLeftImg" src="intern3.jpg" alt="Previous Intern Photo" loading="lazy">
+                    </div>
+                </div>
 
-            <!-- LEFT GHOST / PREVIOUS IMAGE -->
-            <div class="carousel-ghost ghost-left">
-                <div class="ghost-img">
-                    <img 
-                        id="ghostLeftImg"
-                        src="intern3.jpg" 
-                        alt="Previous Intern Photo">
+                <!-- CENTER STAGE -->
+                <div class="carousel-center-stage">
+                    <div class="center-slides">
+                        <div class="center-slide active">
+                            <div class="center-img-wrap">
+                                <img src="intern1.jpg" alt="TGI Intern Photo 1" class="carousel-real-img" loading="lazy">
+                            </div>
+                            <div class="carousel-caption">
+                                <span class="caption-label">TGI Tiger Global Inc.</span>
+                                <p class="caption-text">IT Intern — 2026</p>
+                            </div>
+                        </div>
+                        <div class="center-slide">
+                            <div class="center-img-wrap">
+                                <img src="intern2.jpg" alt="TGI Intern Photo 2" class="carousel-real-img" loading="lazy">
+                            </div>
+                            <div class="carousel-caption">
+                                <span class="caption-label">TGI Tiger Global Inc.</span>
+                                <p class="caption-text">IT Intern — 2026</p>
+                            </div>
+                        </div>
+                        <div class="center-slide">
+                            <div class="center-img-wrap">
+                                <img src="intern3.jpg" alt="TGI Intern Photo 3" class="carousel-real-img" loading="lazy">
+                            </div>
+                            <div class="carousel-caption">
+                                <span class="caption-label">TGI Tiger Global Inc.</span>
+                                <p class="caption-text">IT Intern — 2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT GHOST / NEXT IMAGE -->
+                <div class="carousel-ghost ghost-right">
+                    <div class="ghost-img">
+                        <img id="ghostRightImg" src="intern2.jpg" alt="Next Intern Photo" loading="lazy">
+                    </div>
                 </div>
             </div>
 
-            <!-- CENTER STAGE -->
-            <div class="carousel-center-stage">
-                <div class="center-slides">
-
-                    <!-- SLIDE 1 -->
-                    <div class="center-slide active">
-                        <div class="center-img-wrap">
-                            <img 
-                                src="intern1.jpg" 
-                                alt="TGI Intern Photo 1"
-                                class="carousel-real-img">
-                        </div>
-                        <div class="carousel-caption">
-                            <span class="caption-label">
-                                TGI Tiger Global Inc.
-                            </span>
-                            <p class="caption-text">IT Intern — 2025</p>
-                        </div>
-                    </div>
-
-                    <!-- SLIDE 2 -->
-                    <div class="center-slide">
-                        <div class="center-img-wrap">
-                            <img 
-                                src="intern2.jpg" 
-                                alt="TGI Intern Photo 2"
-                                class="carousel-real-img">
-                        </div>
-                        <div class="carousel-caption">
-                            <span class="caption-label">
-                                TGI Tiger Global Inc.
-                            </span>
-                            <p class="caption-text">IT Intern — 2025</p>
-                        </div>
-                    </div>
-
-                    <!-- SLIDE 3 -->
-                    <div class="center-slide">
-                        <div class="center-img-wrap">
-                            <img 
-                                src="intern3.jpg" 
-                                alt="TGI Intern Photo 3"
-                                class="carousel-real-img">
-                        </div>
-                        <div class="carousel-caption">
-                            <span class="caption-label">
-                                TGI Tiger Global Inc.
-                            </span>
-                            <p class="caption-text">IT Intern — 2025</p>
-                        </div>
-                    </div>
-
+            <!-- CONTROLS -->
+            <div class="carousel-controls">
+                <button class="carousel-btn" id="carouselPrev" aria-label="Previous photo">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="carousel-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
                 </div>
+                <button class="carousel-btn" id="carouselNext" aria-label="Next photo">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
             </div>
 
-            <!-- RIGHT GHOST / NEXT IMAGE -->
-            <div class="carousel-ghost ghost-right">
-                <div class="ghost-img">
-                    <img 
-                        id="ghostRightImg"
-                        src="intern2.jpg" 
-                        alt="Next Intern Photo">
-                </div>
+            <!-- COMPLETED BADGE -->
+            <div class="spotlight-coming-soon">
+                <span class="coming-soon-badge">
+                    <i class="fas fa-circle-check"></i>
+                    Internship Completed — 2026
+                </span>
             </div>
-
         </div>
-
-        <!-- CONTROLS -->
-        <div class="carousel-controls">
-            <button class="carousel-btn" id="carouselPrev">
-                <i class="fas fa-arrow-left"></i>
-            </button>
-            <div class="carousel-dots">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-            </div>
-            <button class="carousel-btn" id="carouselNext">
-                <i class="fas fa-arrow-right"></i>
-            </button>
-        </div>
-
-        <!-- COMING SOON BADGE -->
-        <div class="spotlight-coming-soon">
-            <span class="coming-soon-badge">
-                <i class="fas fa-clock"></i>
-                Photos Coming After OJT
-            </span>
-        </div>
-
-    </div>
-</section>
+    </section>
 
     <!-- CONTACT -->
     <section id="contact" class="contact-section">
@@ -426,58 +450,68 @@
                 <span class="section-label">Contact</span>
                 <h2 class="section-title">GET IN<br>TOUCH</h2>
             </div>
+
             <div class="contact-grid" data-aos="fade-up" data-aos-delay="100">
                 <div class="contact-left">
-    <p class="contact-text">
-        Have a project in mind? Let's build something great together.
-    </p>
-    <div class="contact-links">
-        <a href="https://www.facebook.com/share/1BF6a258YF/" 
-           target="_blank" 
-           class="contact-link fb-link">
-            <i class="fab fa-facebook"></i> Facebook
-        </a>
-        <a href="https://github.com/jhaymesharoldbaguio" 
-           target="_blank" 
-           class="contact-link gh-link">
-            <i class="fab fa-github"></i> GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/jhaymes-baguio-28a4b2412/" 
-           target="_blank" 
-           class="contact-link li-link">
-            <i class="fab fa-linkedin"></i> LinkedIn
-        </a>
-    </div>
-</div>
+                    <p class="contact-text">
+                        I'm looking for an OJT placement or entry-level role —
+                        IT support, web development, or office and admin work.
+                        If your team is open to it, send me a message and I'll
+                        get back to you. Resume available on request.
+                    </p>
+                    <div class="contact-links">
+                        <a href="https://www.facebook.com/share/1BF6a258YF/"
+                           target="_blank" rel="noopener noreferrer"
+                           class="contact-link fb-link">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </a>
+                        <a href="https://github.com/jhaymesharoldbaguio"
+                           target="_blank" rel="noopener noreferrer"
+                           class="contact-link gh-link">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/jhaymes-baguio-28a4b2412/"
+                           target="_blank" rel="noopener noreferrer"
+                           class="contact-link li-link">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+
                 <div class="contact-right">
                     <!-- SUCCESS MESSAGE -->
                     <div class="form-success" id="formSuccess">
-                        <div class="success-icon">
-                            <i class="fas fa-check"></i>
-                        </div>
+                        <div class="success-icon"><i class="fas fa-check"></i></div>
                         <h3 class="success-title">MESSAGE SENT!</h3>
                         <p class="success-text">
-                            Thanks for reaching out! I'll get back 
+                            Thanks for reaching out! I'll get back
                             to you as soon as possible.
                         </p>
-                        <button class="success-back" id="successBack">
+                        <button class="success-back" id="successBack" type="button">
                             Send Another Message
                         </button>
                     </div>
+
                     <!-- FORM -->
                     <form class="contact-form" id="contactForm">
                         <div class="input-group-row">
-                            <input type="text" name="name" 
-                                   placeholder="Full Name" required>
-                            <input type="email" name="email" 
-                                   placeholder="Email Address" required>
+                            <input type="text" name="name" placeholder="Full Name"
+                                   aria-label="Full Name" autocomplete="name" required>
+                            <input type="email" name="email" placeholder="Email Address"
+                                   aria-label="Email Address" autocomplete="email" required>
                         </div>
-                        <textarea name="message" 
-                                  placeholder="Your Message" 
-                                  rows="5" required></textarea>
+                        <textarea name="message" placeholder="Your Message"
+                                  aria-label="Your Message" rows="5" required></textarea>
+
+                        <!-- Spam trap: real people never see or fill this -->
+                        <input type="text" name="_gotcha" class="hp" tabindex="-1"
+                               autocomplete="off" aria-hidden="true">
+
+                        <p class="form-error" id="formError" role="alert"></p>
+
                         <button type="submit" class="btn-submit" id="submitBtn">
                             <span class="btn-text">
-                                SEND MESSAGE 
+                                SEND MESSAGE
                                 <i class="fas fa-paper-plane"></i>
                             </span>
                             <span class="btn-loading" style="display:none;">
@@ -496,14 +530,14 @@
         <div class="footer-inner">
             <div class="footer-logo">JH<span>B</span></div>
             <p class="footer-text">Built with technical grit on Android environment.</p>
-            <p class="footer-copy">© 2026 Baguio Jhaymes Harold — All Rights Reserved</p>
+            <p class="footer-copy">© 2026 Jhaymes Harold Baguio — All Rights Reserved</p>
         </div>
     </footer>
 
-    <!-- MODAL — UPDATED STRUCTURE -->
-    <div id="projectModal" class="modal">
+    <!-- PROJECT MODAL -->
+    <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-label="Project details">
         <div class="modal-content">
-            <span class="close-button">&times;</span>
+            <button class="close-button" id="modalClose" aria-label="Close">&times;</button>
             <div class="modal-left" id="modalLeft"></div>
             <div class="modal-right" id="modalRight"></div>
         </div>
