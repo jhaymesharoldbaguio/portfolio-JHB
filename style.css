@@ -2303,3 +2303,31 @@ textarea:focus-visible {
     .exp-card { padding: 28px 22px; margin-bottom: 50px; }
     .support-skills { margin-top: 40px; padding-top: 40px; }
 }
+
+/* ==========================================================
+   18. ABOUT PHOTO
+   ========================================================== */
+.about-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 12px;
+}
+
+/* ==========================================================
+   19. SINGLE-PHOTO SPOTLIGHT
+   ========================================================== */
+.spotlight-carousel.single .carousel-ghost {
+    display: none;
+}
+
+.spotlight-carousel.single .carousel-center-stage {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.spotlight-section .carousel-controls {
+    display: none;
+}

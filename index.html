@@ -115,13 +115,7 @@
 
             <div class="about-grid">
                 <div class="about-image-wrap" data-aos="fade-right" data-aos-delay="100">
-                    <!-- When your new photo is ready, delete the placeholder div below
-                         and use this instead:
-                         <img src="YOUR-PHOTO.jpg" alt="Jhaymes Harold Baguio" class="about-photo" loading="lazy">
-                    -->
-                    <div class="image-placeholder">
-                        <span>PHOTO<br>COMING<br>SOON</span>
-                    </div>
+                    <img src="about-photo.jpg" alt="Jhaymes Harold Baguio" class="about-photo" loading="lazy" decoding="async">
                 </div>
 
                 <div class="about-content" data-aos="fade-left" data-aos-delay="200">
@@ -267,8 +261,7 @@
                             <div class="project-info">
                                 <span class="project-tag">Primary Capstone</span>
                                 <h3 class="project-name">AGELESS CARE</h3>
-                                <p class="project-desc">Native Android healthcare platform for Senior Citizens.</p>
-                                <span class="ongoing-tag">ONGOING</span>
+                                <p class="project-desc">Android emergency and family-monitoring app for senior citizens.</p>
                             </div>
                         </div>
                         <div class="project-right">
@@ -368,12 +361,12 @@
                 </ul>
             </div>
 
-            <!-- CAROUSEL -->
-            <div class="spotlight-carousel" data-aos="fade-up">
-                <!-- LEFT GHOST / PREVIOUS IMAGE -->
+                        <!-- CAROUSEL -->
+            <div class="spotlight-carousel single" data-aos="fade-up">
+                <!-- LEFT GHOST (hidden while only one photo) -->
                 <div class="carousel-ghost ghost-left">
                     <div class="ghost-img">
-                        <img id="ghostLeftImg" src="intern3.jpg" alt="Previous Intern Photo" loading="lazy">
+                        <img id="ghostLeftImg" src="spotlight1.jpg" alt="" loading="lazy">
                     </div>
                 </div>
 
@@ -382,25 +375,7 @@
                     <div class="center-slides">
                         <div class="center-slide active">
                             <div class="center-img-wrap">
-                                <img src="intern1.jpg" alt="TGI Intern Photo 1" class="carousel-real-img" loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <span class="caption-label">TGI Tiger Global Inc.</span>
-                                <p class="caption-text">IT Intern — 2026</p>
-                            </div>
-                        </div>
-                        <div class="center-slide">
-                            <div class="center-img-wrap">
-                                <img src="intern2.jpg" alt="TGI Intern Photo 2" class="carousel-real-img" loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <span class="caption-label">TGI Tiger Global Inc.</span>
-                                <p class="caption-text">IT Intern — 2026</p>
-                            </div>
-                        </div>
-                        <div class="center-slide">
-                            <div class="center-img-wrap">
-                                <img src="intern3.jpg" alt="TGI Intern Photo 3" class="carousel-real-img" loading="lazy">
+                                <img src="spotlight1.jpg" alt="Jhaymes at Tiger Global Inc. during IT internship" class="carousel-real-img" loading="lazy">
                             </div>
                             <div class="carousel-caption">
                                 <span class="caption-label">TGI Tiger Global Inc.</span>
@@ -410,23 +385,21 @@
                     </div>
                 </div>
 
-                <!-- RIGHT GHOST / NEXT IMAGE -->
+                <!-- RIGHT GHOST (hidden while only one photo) -->
                 <div class="carousel-ghost ghost-right">
                     <div class="ghost-img">
-                        <img id="ghostRightImg" src="intern2.jpg" alt="Next Intern Photo" loading="lazy">
+                        <img id="ghostRightImg" src="spotlight1.jpg" alt="" loading="lazy">
                     </div>
                 </div>
             </div>
 
-            <!-- CONTROLS -->
+            <!-- CONTROLS (hidden while only one photo) -->
             <div class="carousel-controls">
                 <button class="carousel-btn" id="carouselPrev" aria-label="Previous photo">
                     <i class="fas fa-arrow-left"></i>
                 </button>
                 <div class="carousel-dots">
                     <span class="dot active"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
                 </div>
                 <button class="carousel-btn" id="carouselNext" aria-label="Next photo">
                     <i class="fas fa-arrow-right"></i>
@@ -450,7 +423,6 @@
                 <span class="section-label">Contact</span>
                 <h2 class="section-title">GET IN<br>TOUCH</h2>
             </div>
-
             <div class="contact-grid" data-aos="fade-up" data-aos-delay="100">
                 <div class="contact-left">
                     <p class="contact-text">
@@ -477,7 +449,6 @@
                         </a>
                     </div>
                 </div>
-
                 <div class="contact-right">
                     <!-- SUCCESS MESSAGE -->
                     <div class="form-success" id="formSuccess">
@@ -491,7 +462,6 @@
                             Send Another Message
                         </button>
                     </div>
-
                     <!-- FORM -->
                     <form class="contact-form" id="contactForm">
                         <div class="input-group-row">
@@ -502,13 +472,10 @@
                         </div>
                         <textarea name="message" placeholder="Your Message"
                                   aria-label="Your Message" rows="5" required></textarea>
-
                         <!-- Spam trap: real people never see or fill this -->
                         <input type="text" name="_gotcha" class="hp" tabindex="-1"
                                autocomplete="off" aria-hidden="true">
-
                         <p class="form-error" id="formError" role="alert"></p>
-
                         <button type="submit" class="btn-submit" id="submitBtn">
                             <span class="btn-text">
                                 SEND MESSAGE

@@ -47,19 +47,21 @@ if (hamburger && mobileMenu) {
 const projectData = {
     "AGELESS CARE": {
         isCaseStudy: true,
-        tagline: "Native Android Engineering for Senior Citizen Welfare",
+        tagline: "Android Emergency & Family-Monitoring App for Senior Citizens",
         mockupImages: [
-            "ageless-mockup1.jpg",
-            "ageless-mockup2.jpg",
-            "ageless-mockup3.jpg",
-            "ageless-mockup4.jpg",
-            "ageless-mockup5.jpg",
-            "ageless-mockup6.jpg"
+            "ageless-app1.jpg",
+            "ageless-app2.jpg",
+            "ageless-app3.jpg",
+            "ageless-app4.jpg",
+            "ageless-app5.jpg",
+            "ageless-app6.jpg",
+            "ageless-app7.jpg",
+            "ageless-app8.jpg"
         ],
-        problem: "Existing healthcare apps are often too complex for senior citizens.",
-        solution: "A high-performance native Android application using Java and Firebase.",
-        features: ["Native Java", "Firebase Auth", "SOS Integration", "High-Contrast UI"],
-        challenge: "Developing natively in Java required strict memory management."
+        problem: "Senior citizens need a fast, simple way to ask for help in an emergency, and their families need a way to stay informed without a complicated app.",
+        solution: "A role-based Android app (Senior, Family and LGU Staff modes) built in Android Studio with Java and Firebase. Holding the SAKLOLO button or shaking the phone starts a 3-step alert: siren, GPS location and SMS to up to 3 contacts, plus a front-camera photo and an automated call to the primary contact.",
+        features: ["SAKLOLO Emergency Button", "Shake Gesture Trigger", "Role-Based Access", "Approval-Based Pairing", "Digital Literacy Hub", "Hospital Directory & Map", "Kamustahan Chat"],
+        challenge: "Making emergency triggers reliable but hard to set off by accident, which led to the hold-to-activate design, the countdown and the Cancel option."
     },
     "INTELLIFIT": {
         isCaseStudy: true,
